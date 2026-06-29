@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AlphaPulse AI</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,sans-serif;
+}
+
+body{
+background:#0b1020;
+color:white;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 8%;
+background:#11182c;
+position:sticky;
+top:0;
+}
+
+.logo{
+font-size:32px;
+font-weight:800;
+color:#00ff99;
+}
+
+nav a{
+margin-left:25px;
+color:white;
+text-decoration:none;
+font-weight:600;
+}
+
+.hero{
+padding:80px 8%;
+text-align:center;
+}
+
+.hero h1{
+font-size:58px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:20px;
+color:#ccc;
+margin-bottom:35px;
+}
+
+button{
+background:#00ff99;
+color:black;
+padding:16px 35px;
+border:none;
+border-radius:12px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:25px;
+padding:60px 8%;
+}
+
+.card{
+background:#161f36;
+border-radius:18px;
+padding:25px;
+transition:.25s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.score{
+font-size:42px;
+font-weight:800;
+color:#00ff99;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+padding:15px;
+text-align:left;
+border-bottom:1px solid #303b5d;
+}
+
+.green{
+color:#00ff99;
+}
+
+.red{
+color:#ff6666;
+}
+
+footer{
+padding:50px;
+text-align:center;
+color:#777;
+}
+
+input{
+width:100%;
+padding:16px;
+border-radius:12px;
+border:none;
+margin-top:15px;
+font-size:18px;
+}
+
+.searchResult{
+margin-top:20px;
+font-size:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+AlphaPulse AI
+</div>
+
+<nav>
+
+<a href="#">Dashboard</a>
+<a href="#">Watchlist</a>
+<a href="#">News</a>
+<a href="#">Portfolio</a>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h1>Find Tomorrow's Biggest Movers</h1>
+
+<p>
+AI-powered catalyst analysis using historical reactions,
+news sentiment, technical momentum, and upcoming events.
+</p>
+
+<button onclick="scrollToStocks()">
+Today's Picks
+</button>
+
+</section>
+
+<section class="grid">
+
+<div class="card">
+
+<h2>AI Confidence</h2>
+
+<div class="score">
+94%
+</div>
+
+<p>
+Historical accuracy: 81%
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Search Ticker</h2>
+
+<input id="ticker" placeholder="Example: OTLK">
+
+<div class="searchResult" id="result">
+
+</div>
+
+</div>
+
+</section>
+
+<section id="stocks" style="padding:50px 8%;">
+
+<h2 style="margin-bottom:25px;">
+Today's Highest Conviction Stocks
+</h2>
+
+<table>
+
+<tr>
+
+<th>Ticker</th>
+<th>Score</th>
+<th>Catalyst</th>
+<th>Expected Move</th>
+
+</tr>
+
+<tr>
+
+<td>OTLK</td>
+<td class="green">96</td>
+<td>FDA Decision</td>
+<td class="green">+18% to +60%</td>
+
+</tr>
+
+<tr>
+
+<td>QBTS</td>
+<td class="green">91</td>
+<td>AI Momentum</td>
+<td class="green">+12%</td>
+
+</tr>
+
+<tr>
+
+<td>NVTS</td>
+<td class="green">88</td>
+<td>Technical Breakout</td>
+<td class="green">+9%</td>
+
+</tr>
+
+<tr>
+
+<td>UPC</td>
+<td class="green">86</td>
+<td>Company News</td>
+<td class="green">+15%</td>
+
+</tr>
+
+</table>
+
+</section>
+
+<footer>
+
+AlphaPulse AI © 2026
+
+</footer>
+
+<script>
+
+const database={
+
+OTLK:{
+score:96,
+catalyst:"FDA Decision",
+move:"+18%-60%"
+},
+
+QBTS:{
+score:91,
+catalyst:"AI Momentum",
+move:"+12%"
+},
+
+NVTS:{
+score:88,
+catalyst:"Technical Breakout",
+move:"+9%"
+},
+
+UPC:{
+score:86,
+catalyst:"Company News",
+move:"+15%"
+}
+
+}
+
+function scrollToStocks(){
+
+document
+.getElementById("stocks")
+.scrollIntoView({behavior:"smooth"})
+
+}
+
+document
+.getElementById("ticker")
+.addEventListener("keyup",function(){
+
+let value=this.value.toUpperCase()
+
+if(database[value]){
+
+document.getElementById("result").innerHTML=`
+
+<b>${value}</b><br><br>
+
+AI Score:
+${database[value].score}/100
+
+<br><br>
+
+Catalyst:
+${database[value].catalyst}
+
+<br><br>
+
+Expected Move:
+<span class="green">${database[value].move}</span>
+
+`
+
+}else{
+
+document.getElementById("result").innerHTML=""
+
+}
+
+})
+
+</script>
+
+</body>
+</html>
